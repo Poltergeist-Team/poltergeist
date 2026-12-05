@@ -16,9 +16,10 @@ All fonts are self-hosted via @fontsource packages:
 
 ## Images
 
-| File                        | Source   | Licence | Modified | Notes           |
-| --------------------------- | -------- | ------- | -------- | --------------- |
-| images\poltergeist-icon.png | Original | -       | No       | App icon (90KB) |
+| File                        | Source   | Licence | Modified | Notes                                |
+| --------------------------- | -------- | ------- | -------- | ------------------------------------ |
+| images\poltergeist-icon.png | Original | -       | No       | App icon (90KB)                      |
+| images\poltergeist-logo.png | Original | -       | Yes      | Logo for README (compressed to 59KB) |
 
 ## Original Assets
 
