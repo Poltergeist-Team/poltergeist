@@ -6,7 +6,8 @@
 
 **Find the ghost in your network.** A defensive forensics tool for Stellar transaction logs and account histories. Upload CSV/JSON logs or query Stellar accounts via Horizon, receive AI-analyzed findings (port scans, brute force, payment bursts, dusting, fanout patterns), visualize suspicious activity in an interactive graph, replay attack timelines, and generate printable incident reports.
 
-![POLTERGEIST](./app/assets/images/poltergeist-logo.png)
+<!-- Logo temporarily removed - needs compression to <300KB -->
+<!-- ![POLTERGEIST](./app/assets/images/poltergeist-logo.png) -->
 
 ---
 
@@ -49,6 +50,7 @@ poltergeist-core/
 **Related repo**: [poltergeist-contract](https://github.com/Poltergeist-Team/poltergeist-contract) — Soroban smart contract for on-chain report anchoring (Rust).
 
 **Live Deployment**:
+
 - Contract (Testnet): [`CA4KQZEIMYEUXLSA25C27KX7ROVZKK5BSWXY6UYFJ7KQOFQKBC7MBK6R`](https://stellar.expert/explorer/testnet/contract/CA4KQZEIMYEUXLSA25C27KX7ROVZKK5BSWXY6UYFJ7KQOFQKBC7MBK6R)
 - Frontend: Coming soon (Vercel)
 
@@ -99,6 +101,7 @@ VITE_STELLAR_RPC_URL=https://soroban-testnet.stellar.org
 ### 1. Upload Log Files
 
 Drag & drop or click to upload:
+
 - **CSV** or **JSON** formats only
 - Max file size: 10MB
 - Columns: timestamp, source_ip, destination_ip, port, protocol, bytes_transferred, status
@@ -106,6 +109,7 @@ Drag & drop or click to upload:
 ### 2. Query Stellar Accounts
 
 Enter a Stellar address (G…) to analyze on-chain activity:
+
 - Read-only Horizon API queries (no keys needed)
 - Testnet or Mainnet toggle
 - 5 Stellar-specific detection rules
@@ -113,6 +117,7 @@ Enter a Stellar address (G…) to analyze on-chain activity:
 ### 3. Explore Demo Scenarios
 
 Try pre-loaded scenarios:
+
 - **Port Scan**: Automated reconnaissance across 30 ports
 - **Brute Force**: 412 failed SSH attempts from single source
 - **Data Exfiltration**: 2.4GB transferred to external IP
@@ -128,15 +133,15 @@ Try pre-loaded scenarios:
 
 ## Tech Stack
 
-| Layer | Stack |
-|-------|-------|
-| **Frontend** | React 18, TypeScript (strict), Vite |
-| **Styling** | Tailwind CSS v3.4, Framer Motion |
-| **Visualization** | React Flow (@xyflow/react), Recharts |
-| **State** | React Context (AnalysisProvider) |
-| **Routing** | React Router |
-| **Testing** | Vitest, React Testing Library |
-| **Backend** | FastAPI (maintained separately) |
+| Layer               | Stack                                                                                             |
+| ------------------- | ------------------------------------------------------------------------------------------------- |
+| **Frontend**        | React 18, TypeScript (strict), Vite                                                               |
+| **Styling**         | Tailwind CSS v3.4, Framer Motion                                                                  |
+| **Visualization**   | React Flow (@xyflow/react), Recharts                                                              |
+| **State**           | React Context (AnalysisProvider)                                                                  |
+| **Routing**         | React Router                                                                                      |
+| **Testing**         | Vitest, React Testing Library                                                                     |
+| **Backend**         | FastAPI (maintained separately)                                                                   |
 | **Smart Contracts** | Soroban (Rust) — [poltergeist-contract](https://github.com/Poltergeist-Team/poltergeist-contract) |
 
 ---
@@ -158,16 +163,16 @@ npm run check:assets # Validate asset sizes and credits
 
 ### Project Structure
 
-| Folder | Purpose |
-|--------|---------|
-| `app/bridge/` | Data access layer; `client.ts` handles API calls |
-| `app/echoes/` | Mock fixtures and test data |
-| `app/rooms/` | Page components (Landing, Dashboard, Investigation, Report) |
-| `app/parts/` | UI components (frame, shared, upload, dashboard, investigation) |
-| `app/parts/frame/` | App shell, top bar, grain overlay |
-| `app/session/` | Global state (AnalysisProvider context) |
-| `app/hooks/` | React hooks library |
-| `docs/` | Backend integration guides, API contracts |
+| Folder             | Purpose                                                         |
+| ------------------ | --------------------------------------------------------------- |
+| `app/bridge/`      | Data access layer; `client.ts` handles API calls                |
+| `app/echoes/`      | Mock fixtures and test data                                     |
+| `app/rooms/`       | Page components (Landing, Dashboard, Investigation, Report)     |
+| `app/parts/`       | UI components (frame, shared, upload, dashboard, investigation) |
+| `app/parts/frame/` | App shell, top bar, grain overlay                               |
+| `app/session/`     | Global state (AnalysisProvider context)                         |
+| `app/hooks/`       | React hooks library                                             |
+| `docs/`            | Backend integration guides, API contracts                       |
 
 ---
 
@@ -212,18 +217,12 @@ npm run test:coverage       # Coverage report
 
 ## Contributing
 
-
-
 1. Read [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines
 2. Check [open issues](https://github.com/Poltergeist-Team/poltergeist/issues) for tasks labeled `good-first-issue`, `frontend`, `backend`, `smart-contract`
 3. Fork, branch, commit, push, and open a PR
 4. All PRs require passing tests and maintainer approval
 
-
-
 ---
-
-
 
 ---
 
