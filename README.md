@@ -32,21 +32,36 @@
 
 ## Architecture
 
+**Monorepo structure:**
+
 ```
-poltergeist-core/
-├── app/
-│   ├── bridge/          # Data layer (client.ts: mock/backend toggle)
-│   ├── parts/           # Components (dashboard, investigation, upload, shared)
-│   ├── rooms/           # Screens (Landing, Dashboard, Investigation, Report)
-│   ├── echoes/          # Mock fixtures (port_scan, brute_force, data_exfiltration, stellar_demo)
-│   ├── session/         # Global state (AnalysisProvider context)
-│   └── hooks/           # React hooks (useSummoning, useReplay, useCountUp)
-├── docs/                # API_CONTRACT.md, BACKEND_GUIDE.md, system prompts
-├── public/              # Static assets
+poltergeist/
+├── app/                    # React frontend
+│   ├── bridge/            # Data layer (client.ts: mock/backend toggle)
+│   ├── parts/             # UI components (dashboard, investigation, upload, shared)
+│   ├── rooms/             # Screens (Landing, Dashboard, Investigation, Report)
+│   ├── echoes/            # Mock fixtures (port_scan, brute_force, data_exfiltration, stellar_demo)
+│   ├── session/           # Global state (AnalysisProvider context)
+│   └── hooks/             # React hooks (useSummoning, useReplay, useCountUp)
+│
+├── backend/                # FastAPI log analysis backend (Python)
+│   ├── main.py            # FastAPI app entry point
+│   ├── routers/           # API routes (analyze, demo, anchor)
+│   ├── pipeline/          # Detection rules and analysis pipeline
+│   ├── echoes/            # Demo fixtures
+│   └── requirements.txt   # Python dependencies
+│
+├── docs/                   # API contracts, backend guides, system prompts
+├── public/                 # Static assets
+├── scripts/                # Build and compression utilities
 └── README.md
 ```
 
-**Related repo**: [poltergeist-contract](https://github.com/Poltergeist-Team/poltergeist-contract) — Soroban smart contract for on-chain report anchoring (Rust).
+**Related repositories:**
+
+- [**poltergeist-astral**](https://github.com/Poltergeist-Team/poltergeist-astral) — Stellar account analysis engine (Go). Fetches operations from Horizon API, runs Stellar-specific detection rules, returns JSON for the frontend.
+- [**poltergeist-ledger**](https://github.com/Poltergeist-Team/poltergeist-ledger) — GhostLedger: Soroban smart contract for on-chain incident report anchoring (Rust).
+- [**poltergeist-kit**](https://github.com/Poltergeist-Team/poltergeist-kit) — Development toolkit and utilities for Poltergeist ecosystem.
 
 **Live Deployment**:
 
@@ -81,9 +96,13 @@ Create `.env.local` (copy from `.env.example`):
 # Mock mode (default): uses local fixtures, no backend needed
 VITE_USE_MOCKS=true
 
-# Live backend mode: set to false and configure API URL
+# Live backend mode: set to false and configure API URLs
 # VITE_USE_MOCKS=false
-# VITE_API_BASE_URL=http://localhost:8000
+# VITE_API_BASE_URL=http://localhost:8000              # FastAPI log analysis backend
+# VITE_STELLAR_API_URL=http://localhost:8080           # poltergeist-astral (Stellar)
+
+# Allow Mainnet selection for Stellar accounts (default: false for safety)
+VITE_ALLOW_MAINNET=false
 
 # Stellar network configuration (for account analysis)
 VITE_STELLAR_NETWORK=testnet
@@ -92,6 +111,19 @@ VITE_STELLAR_RPC_URL=https://soroban-testnet.stellar.org
 # Poltergeist contract (for on-chain anchoring, coming soon)
 # VITE_POLTERGEIST_CONTRACT_ID=CCCK...
 ```
+
+### Running the Backend (Optional)
+
+The FastAPI backend is included in this repo under `/backend`. To run it locally:
+
+```bash
+cd backend
+pip install -r requirements.txt
+python main.py
+# Backend runs at http://localhost:8000
+```
+
+Then set `VITE_USE_MOCKS=false` and `VITE_API_BASE_URL=http://localhost:8000` in your `.env.local`.
 
 ---
 
@@ -132,16 +164,16 @@ Try pre-loaded scenarios:
 
 ## Tech Stack
 
-| Layer               | Stack                                                                                             |
-| ------------------- | ------------------------------------------------------------------------------------------------- |
-| **Frontend**        | React 18, TypeScript (strict), Vite                                                               |
-| **Styling**         | Tailwind CSS v3.4, Framer Motion                                                                  |
-| **Visualization**   | React Flow (@xyflow/react), Recharts                                                              |
-| **State**           | React Context (AnalysisProvider)                                                                  |
-| **Routing**         | React Router                                                                                      |
-| **Testing**         | Vitest, React Testing Library                                                                     |
-| **Backend**         | FastAPI (maintained separately)                                                                   |
-| **Smart Contracts** | Soroban (Rust) — [poltergeist-contract](https://github.com/Poltergeist-Team/poltergeist-contract) |
+| Layer               | Stack                                                                                         |
+| ------------------- | --------------------------------------------------------------------------------------------- |
+| **Frontend**        | React 18, TypeScript (strict), Vite                                                           |
+| **Styling**         | Tailwind CSS v3.4, Framer Motion                                                              |
+| **Visualization**   | React Flow (@xyflow/react), Recharts                                                          |
+| **State**           | React Context (AnalysisProvider)                                                              |
+| **Routing**         | React Router                                                                                  |
+| **Testing**         | Vitest, React Testing Library                                                                 |
+| **Backend**         | FastAPI (maintained separately)                                                               |
+| **Smart Contracts** | Soroban (Rust) — [poltergeist-ledger](https://github.com/Poltergeist-Team/poltergeist-ledger) |
 
 ---
 
