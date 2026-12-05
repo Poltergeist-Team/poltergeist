@@ -6,7 +6,7 @@
 
 **Find the ghost in your network.** A defensive forensics tool for Stellar transaction logs and account histories. Upload CSV/JSON logs or query Stellar accounts via Horizon, receive AI-analyzed findings (port scans, brute force, payment bursts, dusting, fanout patterns), visualize suspicious activity in an interactive graph, replay attack timelines, and generate printable incident reports.
 
-![POLTERGEIST Hero](./app/assets/images/hero-section.png)
+![POLTERGEIST](./app/assets/images/poltergeist-logo.png)
 
 ---
 
