@@ -24,36 +24,36 @@ describe("Landing - Tab Control", () => {
     const user = userEvent.setup();
     render(<Landing />, { wrapper: Wrapper });
 
-    // Initial: Graph tab selected
-    const graphTab = screen.getByRole("tab", { name: /graph/i });
-    const listTab = screen.getByRole("tab", { name: /list/i });
+    // Initial: Log file tab selected
+    const logTab = screen.getByRole("tab", { name: /log file/i });
+    const stellarTab = screen.getByRole("tab", { name: /stellar account/i });
 
-    expect(graphTab).toHaveAttribute("aria-selected", "true");
-    expect(listTab).toHaveAttribute("aria-selected", "false");
+    expect(logTab).toHaveAttribute("aria-selected", "true");
+    expect(stellarTab).toHaveAttribute("aria-selected", "false");
 
-    // Click List tab
-    await user.click(listTab);
+    // Click Stellar tab
+    await user.click(stellarTab);
 
-    // After click: List tab selected
-    expect(graphTab).toHaveAttribute("aria-selected", "false");
-    expect(listTab).toHaveAttribute("aria-selected", "true");
+    // After click: Stellar tab selected
+    expect(logTab).toHaveAttribute("aria-selected", "false");
+    expect(stellarTab).toHaveAttribute("aria-selected", "true");
   });
 
   it("arrow keys move between tabs", async () => {
     const user = userEvent.setup();
     render(<Landing />, { wrapper: Wrapper });
 
-    const graphTab = screen.getByRole("tab", { name: /graph/i });
-    const listTab = screen.getByRole("tab", { name: /list/i });
+    const logTab = screen.getByRole("tab", { name: /log file/i });
+    const stellarTab = screen.getByRole("tab", { name: /stellar account/i });
 
-    // Focus Graph tab, press ArrowRight
-    await user.click(graphTab);
+    // Focus Log tab, press ArrowRight
+    await user.click(logTab);
     await user.keyboard("{ArrowRight}");
-    expect(listTab).toHaveAttribute("aria-selected", "true");
+    expect(stellarTab).toHaveAttribute("aria-selected", "true");
 
-    // Focus List tab, press ArrowLeft
-    await user.click(listTab);
+    // Focus Stellar tab, press ArrowLeft
+    await user.click(stellarTab);
     await user.keyboard("{ArrowLeft}");
-    expect(graphTab).toHaveAttribute("aria-selected", "true");
+    expect(logTab).toHaveAttribute("aria-selected", "true");
   });
 });

@@ -3,6 +3,7 @@ import { useAnalysis } from "@/hooks/useAnalysis";
 import { EmptyState } from "@/parts/shared/EmptyState";
 import { LabelMono } from "@/parts/shared/LabelMono";
 import { ScenarioStrip } from "@/parts/dashboard/ScenarioStrip";
+import { ProvenanceStrip } from "@/parts/shared/ProvenanceStrip";
 import { KpiRow } from "@/parts/dashboard/KpiRow";
 import { SeverityRing } from "@/parts/dashboard/SeverityRing";
 import { ActivityChart } from "@/parts/dashboard/ActivityChart";
@@ -48,6 +49,13 @@ export function Dashboard() {
           endTime={summary.endTime}
           result={result}
         />
+
+        {/* Provenance strip for Stellar */}
+        {result.source?.kind === "stellar" && (
+          <div className="mx-auto max-w-7xl px-6 mt-4">
+            <ProvenanceStrip result={result} />
+          </div>
+        )}
 
         {/* KPI Row */}
         <div className="border-b border-hairline animate-fade-up delay-100">
@@ -96,7 +104,11 @@ export function Dashboard() {
           selectedFindingId={selectedFindingId}
           onSelectFinding={selectFinding}
           isStellar={result.source?.kind === "stellar"}
-          stellarNetwork={result.source?.kind === "stellar" ? result.source.network : undefined}
+          stellarNetwork={
+            result.source?.kind === "stellar"
+              ? result.source.network
+              : undefined
+          }
         />
 
         {/* Footer note */}

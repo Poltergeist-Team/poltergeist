@@ -4,10 +4,9 @@ import { useAnalysis } from "@/hooks/useAnalysis";
 import { scrollToId } from "@/hooks/useSmoothScroll";
 import { HeroVisual } from "@/parts/frame/HeroVisual";
 import { Wordmark } from "@/parts/frame/Wordmark";
-import { GITHUB_URL } from "@/links";
-import { Dropzone } from "@/parts/upload/Dropzone";
+import { GITHUB_URL, STELLAR_REPO_URL } from "@/links";
+import { UploadTabs } from "@/parts/upload/UploadTabs";
 import { DemoScenarioCard } from "@/parts/upload/DemoScenarioCard";
-import { StellarAccountInput } from "@/parts/upload/StellarAccountInput";
 import { SchemaDrawer } from "@/parts/shared/SchemaDrawer";
 import { ErrorCard } from "@/parts/shared/ErrorCard";
 import { SummoningOverlay } from "@/parts/upload/SummoningOverlay";
@@ -23,6 +22,11 @@ import {
   FileText,
   Play,
   Github,
+  Zap,
+  Droplet,
+  Share2,
+  RefreshCw,
+  TrendingUp,
 } from "lucide-react";
 import type React from "react";
 
@@ -356,10 +360,10 @@ export function Landing() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-            {/* Dropzone - columns 1-8 */}
+            {/* Upload tabs - columns 1-8 */}
             <div className="lg:col-span-8">
               <div className="bg-glass p-8 md:p-12 min-h-80">
-                <Dropzone variant="full" />
+                <UploadTabs />
               </div>
               {error && status === "error" && (
                 <div className="mt-4">
@@ -372,7 +376,7 @@ export function Landing() {
               )}
             </div>
 
-            {/* Demo cards + Stellar input - columns 9-12 */}
+            {/* Demo cards - columns 9-12 */}
             <div className="lg:col-span-4 space-y-4">
               <div className="font-mono text-xs text-text-dim uppercase tracking-widest">
                 OR SUMMON A DEMO*
@@ -383,11 +387,6 @@ export function Landing() {
                 <DemoScenarioCard name="data_exfiltration" />
                 <DemoScenarioCard name="stellar_demo" />
               </div>
-
-              <div className="font-mono text-xs text-text-dim uppercase tracking-widest mt-8">
-                OR ANALYSE A STELLAR ACCOUNT*
-              </div>
-              <StellarAccountInput />
             </div>
           </div>
 
@@ -779,6 +778,61 @@ export function Landing() {
                     </span>
                   </div>
                 ))}
+              </div>
+
+              {/* ON STELLAR Section */}
+              <div className="mt-8">
+                <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-text-dim mb-4">
+                  ON STELLAR
+                </div>
+                <div className="grid sm:grid-cols-2 gap-px bg-hairline rounded-sm overflow-hidden border border-hairline">
+                  {[
+                    {
+                      icon: Zap,
+                      title: "Payment burst",
+                      desc: "Rapid sequence of payments in a short timeframe.",
+                    },
+                    {
+                      icon: Droplet,
+                      title: "Possible dusting",
+                      desc: "Multiple tiny incoming payments from same source.",
+                    },
+                    {
+                      icon: Share2,
+                      title: "Account fan-out",
+                      desc: "Single account distributing to many destinations.",
+                    },
+                    {
+                      icon: RefreshCw,
+                      title: "Round-trip payments",
+                      desc: "Funds sent and returned with similar amounts.",
+                    },
+                    {
+                      icon: TrendingUp,
+                      title: "Unusually large transfer",
+                      desc: "Payment significantly above typical amounts.",
+                    },
+                  ].map((item, i) => (
+                    <div
+                      key={i}
+                      className="group flex flex-col gap-3 p-6 bg-bg"
+                    >
+                      <div className="flex items-start gap-4">
+                        <div className="hairline rounded-sm border bg-transparent p-2 flex-shrink-0 group-hover:border-accent transition-colors">
+                          <item.icon size={20} className="text-accent" />
+                        </div>
+                        <div className="flex-1">
+                          <h3 className="font-sans text-[15px] text-text font-medium">
+                            {item.title}
+                          </h3>
+                          <p className="text-[13px] text-text-dim mt-1 leading-normal">
+                            {item.desc}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
@@ -1549,6 +1603,16 @@ export function Landing() {
 
           <div className="border-t border-hairline pt-8 flex items-center justify-between gap-4 text-xs text-text-dim">
             <span>© 2026 Poltergeist</span>
+            <div className="flex gap-4">
+              <a
+                href={STELLAR_REPO_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-text transition-colors"
+              >
+                poltergeist-astral
+              </a>
+            </div>
             <span>Find. Analyse. Contain.</span>
           </div>
         </Container>

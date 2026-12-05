@@ -3,10 +3,17 @@ import { useAnalysis } from "@/hooks/useAnalysis";
 import { useSummoning } from "@/hooks/useSummoning";
 import { X } from "lucide-react";
 
-const statuses = [
+const logStatuses = [
   "READING THE LOG*",
   "NAMING THE VISITORS*",
   "LISTENING FOR KNOCKS*",
+  "TRACING THE HAUNTING*",
+];
+
+const stellarStatuses = [
+  "READING THE LEDGER*",
+  "FOLLOWING THE PAYMENTS*",
+  "COUNTING THE KNOCKS*",
   "TRACING THE HAUNTING*",
 ];
 
@@ -14,6 +21,11 @@ export function SummoningOverlay() {
   const { result, cancel } = useAnalysis();
   const { shouldShow, shouldExpand } = useSummoning();
   const [statusIndex, setStatusIndex] = useState(0);
+
+  // Detect if this is a Stellar request
+  const isStellar =
+    result?.source?.kind === "stellar" || result?.scenario === "stellar_demo";
+  const statuses = isStellar ? stellarStatuses : logStatuses;
 
   useEffect(() => {
     if (!shouldShow) return;

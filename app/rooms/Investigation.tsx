@@ -2,6 +2,7 @@ import { useState, useEffect, useContext } from "react";
 import { useAnalysis } from "@/hooks/useAnalysis";
 import { AnalysisContext } from "@/session/AnalysisProvider";
 import { EmptyState } from "@/parts/shared/EmptyState";
+import { ProvenanceStrip } from "@/parts/shared/ProvenanceStrip";
 import { FilterBar } from "@/parts/investigation/FilterBar";
 import { GhostGraph } from "@/parts/investigation/GhostGraph";
 import { ReplayBar } from "@/parts/investigation/ReplayBar";
@@ -73,15 +74,33 @@ export function Investigation() {
         onTabChange={setActiveTab}
       />
 
+      {/* Provenance strip for Stellar */}
+      {result.source?.kind === "stellar" && (
+        <div className="px-6 py-3 border-b border-hairline">
+          <ProvenanceStrip result={result} />
+        </div>
+      )}
+
       {/* Main content row */}
       <div
         className="overflow-hidden relative"
-        style={{ minHeight: 0, display: "flex", height: "100%", pointerEvents: "auto" }}
+        style={{
+          minHeight: 0,
+          display: "flex",
+          height: "100%",
+          pointerEvents: "auto",
+        }}
       >
         {/* Left panel: Graph or List */}
         <div
           className="flex-1 min-w-0 border-r border-hairline relative"
-          style={{ display: "flex", flexDirection: "column", minHeight: 0, position: "relative", pointerEvents: "auto" }}
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            minHeight: 0,
+            position: "relative",
+            pointerEvents: "auto",
+          }}
         >
           {activeTab === "graph" ? (
             <div style={{ position: "absolute", inset: 0 }}>
@@ -121,7 +140,11 @@ export function Investigation() {
             allFindings={result.findings}
             onSelectFinding={selectFinding}
             isStellar={result.source?.kind === "stellar"}
-            stellarNetwork={result.source?.kind === "stellar" ? result.source.network : undefined}
+            stellarNetwork={
+              result.source?.kind === "stellar"
+                ? result.source.network
+                : undefined
+            }
           />
         </div>
 
@@ -160,7 +183,11 @@ export function Investigation() {
             allFindings={result.findings}
             onSelectFinding={selectFinding}
             isStellar={result.source?.kind === "stellar"}
-            stellarNetwork={result.source?.kind === "stellar" ? result.source.network : undefined}
+            stellarNetwork={
+              result.source?.kind === "stellar"
+                ? result.source.network
+                : undefined
+            }
           />
         </div>
 
