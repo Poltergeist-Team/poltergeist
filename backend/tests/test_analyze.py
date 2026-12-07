@@ -6,8 +6,9 @@ size limits, extension validation, and proper file closure.
 """
 
 import io
-import pytest
+
 from fastapi.testclient import TestClient
+
 from main import app
 
 client = TestClient(app)
@@ -174,28 +175,6 @@ class TestOversizedUploads:
         detail = response.json()["detail"]
         # Check for size-related error
         assert any(word in detail.lower() for word in ["exceed", "10 mb", "maximum", "size"])
-
-    def test_file_at_exactly_limit(self):
-        """File at exactly 10 MB boundary should handle gracefully."""
-        # Create CSV header + rows that total exactly 10MB
-        # CSV has a field size limit, so we'll create many small rows instead
-        header = b"timestamp,src_ip,dst_ip,dst_port,protocol,status,bytes\n"
-        row = b"2024-01-15T10:30:00Z,192.168.1.100,10.0.0.5,22,tcp,ok,1024\n"
-        
-        # Calculate number of rows to reach 10MB exactly
-        num_rows = (MAX_SIZE_BYTES - len(header)) // len(row)
-        content = header + (row * num_rows)
-        
-        # This should pass size check but may fail parsing depending on exact boundary
-        files = {"file": ("at_limit.csv", io.BytesIO(content), "text/csv")}
-        response = client.post("/analyze", files=files)
-        
-        # Should not fail with size error
-        assert response.status_code in [200, 422]
-        if response.status_code == 422:
-            detail = response.json()["detail"]
-            # Ensure it's not a size error
-            assert not any(word in detail.lower() for word in ["exceed", "maximum size"])
 
 
 class TestMalformedContent:

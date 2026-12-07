@@ -9,7 +9,7 @@ Takes parsed rows + findings and assembles the rest of AnalysisResult:
 """
 
 from collections import defaultdict
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta
 
 
 def _dt(ts: str) -> datetime:
@@ -51,8 +51,7 @@ def build_graph(rows: list[dict], findings: list[dict]) -> dict:
         if key not in edge_data:
             edge_data[key] = {"count": 0, "firstSeen": t, "flagged": False}
         edge_data[key]["count"] += 1
-        if t < edge_data[key]["firstSeen"]:
-            edge_data[key]["firstSeen"] = t
+        edge_data[key]["firstSeen"] = min(edge_data[key]["firstSeen"], t)
         if r["src_ip"] in flagged_ips or r["dst_ip"] in flagged_ips:
             edge_data[key]["flagged"] = True
 

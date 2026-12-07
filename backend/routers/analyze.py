@@ -13,14 +13,14 @@ Error responses follow FastAPI's default 422 shape so the frontend
 ApiError handling works without changes.
 """
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from fastapi import APIRouter, File, HTTPException, UploadFile
 from fastapi.responses import JSONResponse
 
+from pipeline.builder import build_activity, build_graph, build_summary, build_timeline
 from pipeline.parser import FileSizeError, parse_logs
 from pipeline.rules import run_all_rules
-from pipeline.builder import build_graph, build_timeline, build_activity, build_summary
 
 router = APIRouter(tags=["analyze"])
 
@@ -117,7 +117,7 @@ async def analyze(file: UploadFile = File(...)):
     result = {
         "scenario":    "upload",
         "fileName":    filename,
-        "generatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "generatedAt": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "summary":     summary,
         "findings":    findings,
         "graph":       graph,

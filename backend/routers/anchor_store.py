@@ -6,7 +6,6 @@ v1: in-memory only — resets on server restart.
 Planned v2: replace with a persistent SQLite or Postgres table.
 """
 
-from typing import Optional
 
 
 class AnchorStore:
@@ -17,8 +16,8 @@ class AnchorStore:
         self,
         hash: str,
         tx_hash: str,
-        scenario: Optional[str],
-        severity: Optional[int],
+        scenario: str | None,
+        severity: int | None,
     ) -> None:
         self._store[hash] = {
             "hash": hash,
@@ -27,7 +26,7 @@ class AnchorStore:
             "severity": severity,
         }
 
-    def get(self, hash: str) -> Optional[dict]:
+    def get(self, hash: str) -> dict | None:
         return self._store.get(hash)
 
     def all(self) -> list[dict]:

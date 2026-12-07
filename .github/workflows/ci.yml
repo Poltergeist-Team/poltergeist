@@ -56,20 +56,19 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-          pip install pytest pytest-cov ruff
+          pip install ruff mypy
 
       - name: Lint with Ruff
-        run: ruff check . --output-format=github || true
+        run: ruff check . --output-format=github
 
-      - name: Type check with mypy (if available)
-        run: |
-          pip install mypy || true
-          mypy . --ignore-missing-imports || true
-        continue-on-error: true
+      - name: Type check with mypy
+        run: mypy . --ignore-missing-imports --no-error-summary
 
       - name: Run tests
-        run: pytest --cov=. --cov-report=term-missing || echo "No tests found"
-        continue-on-error: true
+        run: |
+          pytest --cov=. --cov-report=term-missing -v
+          # Ensure we actually ran tests
+          test $(pytest --collect-only -q | tail -n 1 | awk '{print $1}') -gt 0 || (echo "ERROR: No tests found" && exit 1)
 
       - name: Validate main.py imports
         run: python -c "import main; print('Backend imports OK')"

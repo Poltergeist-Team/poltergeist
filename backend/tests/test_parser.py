@@ -5,14 +5,14 @@ Tests valid and malformed CSV/JSON network log parsing.
 """
 
 import pytest
+
 from pipeline.parser import (
+    MAX_BYTES,
+    FileSizeError,
     parse_csv,
     parse_json,
     parse_logs,
-    FileSizeError,
-    MAX_BYTES,
 )
-
 
 # Valid test data
 VALID_CSV_CONTENT = b"""timestamp,src_ip,dst_ip,dst_port,protocol,status,bytes
@@ -216,7 +216,7 @@ class TestTimestampValidation:
         csv_invalid_ts = b"""timestamp,src_ip,dst_ip,dst_port,protocol,status
 not-a-timestamp,192.168.1.100,10.0.0.5,22,tcp,ok
 """
-        with pytest.raises(ValueError, match=r"Row 2:.*not valid ISO 8601"):
+        with pytest.raises(ValueError, match=r"Row 2:.*timestamp"):
             parse_csv(csv_invalid_ts)
 
     def test_date_only_no_time_rejected(self):

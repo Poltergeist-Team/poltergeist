@@ -13,7 +13,6 @@ import json
 from typing import Any
 
 from fastapi import APIRouter, HTTPException
-from fastapi.responses import JSONResponse
 
 from routers.anchor_store import anchor_store
 

@@ -4,10 +4,11 @@ Entry point: uvicorn main:app --reload
 """
 
 import os
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from routers import demo, analyze, anchor
+from routers import analyze, anchor, demo
 
 # ---------------------------------------------------------------------------
 # App

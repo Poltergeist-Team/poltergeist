@@ -14,9 +14,9 @@ Rules
 5. unusual_hour       – any activity between 00:00-06:00 UTC
 """
 
-from collections import defaultdict
-from datetime import datetime, timezone, timedelta
 import uuid
+from collections import defaultdict
+from datetime import datetime, timedelta
 
 # ---------------------------------------------------------------------------
 # Thresholds
