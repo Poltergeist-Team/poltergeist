@@ -28,6 +28,53 @@ ALLOWED_EXTENSIONS = {".csv", ".json"}
 MAX_SIZE_BYTES = 10 * 1024 * 1024  # 10 MB
 
 
+async def _read_file_with_limit(file: UploadFile, max_size: int, chunk_size: int = 65536) -> bytes:
+    """
+    Read an uploaded file in chunks, stopping immediately if size limit is exceeded.
+    
+    Args:
+        file: The uploaded file
+        max_size: Maximum allowed size in bytes
+        chunk_size: Size of each read chunk (default 64KB)
+    
+    Returns:
+        The complete file content as bytes
+    
+    Raises:
+        HTTPException: If file exceeds size limit or is empty
+    """
+    chunks = []
+    total_size = 0
+    
+    try:
+        while True:
+            chunk = await file.read(chunk_size)
+            if not chunk:
+                break
+            
+            total_size += len(chunk)
+            
+            # Stop immediately if limit exceeded
+            if total_size > max_size:
+                raise HTTPException(
+                    status_code=422,
+                    detail=f"File exceeds maximum size of {max_size // (1024 * 1024)} MB. Upload aborted at {total_size // 1024} KB.",
+                )
+            
+            chunks.append(chunk)
+        
+        content = b"".join(chunks)
+        
+        if len(content) == 0:
+            raise HTTPException(status_code=422, detail="Uploaded file is empty.")
+        
+        return content
+    
+    finally:
+        # Ensure file is closed even if an error occurs
+        await file.close()
+
+
 @router.post("/analyze")
 async def analyze(file: UploadFile = File(...)):
     """
@@ -46,15 +93,8 @@ async def analyze(file: UploadFile = File(...)):
             ),
         )
 
-    # ---- 2. Read & size check ----------------------------------------------
-    content = await file.read()
-    if len(content) > MAX_SIZE_BYTES:
-        raise HTTPException(
-            status_code=422,
-            detail=f"File is too large ({len(content) // 1024} KB). Maximum is 10 MB.",
-        )
-    if len(content) == 0:
-        raise HTTPException(status_code=422, detail="Uploaded file is empty.")
+    # ---- 2. Stream file with size limit ------------------------------------
+    content = await _read_file_with_limit(file, MAX_SIZE_BYTES)
 
     # ---- 3. Parse rows ------------------------------------------------------
     try:
