@@ -31,7 +31,27 @@ class FileSizeError(ValueError):
 
 
 def _parse_dt(value: str, row_num: int) -> str:
-    """Validate ISO 8601 and return the string unchanged."""
+    """Validate ISO 8601 with timezone and return the string unchanged."""
+    if not value or not value.strip():
+        raise ValueError(
+            f"Row {row_num}: 'timestamp' cannot be empty"
+        )
+    
+    value = value.strip()
+    
+    # Require datetime format (must have 'T' separator for time component)
+    if 'T' not in value:
+        raise ValueError(
+            f"Row {row_num}: 'timestamp' must include time component: {value!r}"
+        )
+    
+    # Check for timezone: must have Z, +, or - indicating timezone
+    has_tz = 'Z' in value or '+' in value or '-' in value.rsplit('T', 1)[-1]
+    if not has_tz:
+        raise ValueError(
+            f"Row {row_num}: 'timestamp' must include timezone information: {value!r}"
+        )
+    
     try:
         datetime.fromisoformat(value.replace("Z", "+00:00"))
     except ValueError:
@@ -64,6 +84,36 @@ def _parse_status(value: str, row_num: int) -> str:
     return v
 
 
+def _parse_bytes(value, row_num: int) -> int:
+    """Parse and validate bytes field: must be non-negative integer."""
+    if value in (None, "", "null"):
+        return 0
+    
+    try:
+        byte_count = int(value)
+    except (ValueError, TypeError):
+        raise ValueError(
+            f"Row {row_num}: 'bytes' must be a valid integer, got {value!r}"
+        )
+    
+    if byte_count < 0:
+        raise ValueError(
+            f"Row {row_num}: 'bytes' cannot be negative, got {byte_count}"
+        )
+    
+    return byte_count
+
+
+def _validate_ip(value: str, field_name: str, row_num: int) -> str:
+    """Validate IP address is not empty."""
+    ip = str(value).strip()
+    if not ip:
+        raise ValueError(
+            f"Row {row_num}: '{field_name}' cannot be empty"
+        )
+    return ip
+
+
 def _normalise_row(raw: dict, row_num: int) -> dict:
     missing = REQUIRED_COLUMNS - raw.keys()
     if missing:
@@ -72,13 +122,12 @@ def _normalise_row(raw: dict, row_num: int) -> dict:
         )
     return {
         "timestamp": _parse_dt(str(raw["timestamp"]).strip(), row_num),
-        "src_ip": str(raw["src_ip"]).strip(),
-        "dst_ip": str(raw["dst_ip"]).strip(),
+        "src_ip": _validate_ip(raw["src_ip"], "src_ip", row_num),
+        "dst_ip": _validate_ip(raw["dst_ip"], "dst_ip", row_num),
         "dst_port": _parse_port(raw["dst_port"], row_num),
         "protocol": str(raw.get("protocol", "tcp")).strip().lower(),
         "status": _parse_status(raw["status"], row_num),
-        "bytes": int(raw["bytes"])
-            if raw.get("bytes") not in (None, "", "null") else 0,
+        "bytes": _parse_bytes(raw.get("bytes"), row_num),
     }
 
 def parse_csv(content: bytes) -> list[dict]:
