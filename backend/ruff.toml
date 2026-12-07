@@ -1,0 +1,11 @@
+# Ruff configuration for backend
+[lint]
+# Ignore specific rules that conflict with FastAPI patterns or are false positives
+ignore = [
+    "B008",    # FastAPI File() in function defaults is the correct pattern
+    "TRY004",  # We use ValueError for validation errors, not TypeError
+]
+
+[lint.per-file-ignores]
+# Allow unused imports in __init__.py files
+"__init__.py" = ["F401"]

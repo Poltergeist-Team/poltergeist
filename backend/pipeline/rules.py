@@ -36,7 +36,7 @@ MAX_EVIDENCE_ROWS = 10
 
 
 def _dt(ts: str) -> datetime:
-    return datetime.fromisoformat(ts.replace("Z", "+00:00"))
+    return datetime.fromisoformat(ts)
 
 
 def _iso(dt: datetime) -> str:

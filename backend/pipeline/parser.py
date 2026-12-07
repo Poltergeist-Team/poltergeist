@@ -53,7 +53,7 @@ def _parse_dt(value: str, row_num: int) -> str:
         )
     
     try:
-        datetime.fromisoformat(value.replace("Z", "+00:00"))
+        datetime.fromisoformat(value)
     except ValueError:
         raise ValueError(
             f"Row {row_num}: 'timestamp' is not valid ISO 8601: {value!r}"
